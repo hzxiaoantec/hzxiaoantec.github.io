@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>筱安下载站 - 最全面的系统下载站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // 配置Tailwind自定义颜色
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F766E',     // 海蓝色主色调
+                        secondary: '#0369A1',   // 次级海蓝色
+                        accent: '#0EA5E9',      // 亮蓝色强调
+                        light: '#F0FDFA',       // 浅色背景
+                        dark: '#1E293B'         // 深色文本
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 20px -10px rgba(15, 118, 110, 0.2);
+            }
+            .nav-scrolled {
+                @apply bg-white shadow-md;
+            }
+            .category-active {
+                @apply bg-primary text-white;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/95">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-download text-primary text-2xl"></i>
+                <h1 class="text-xl md:text-2xl font-bold text-primary">筱安下载站</h1>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#" class="font-medium text-primary hover:text-secondary transition-colors">首页</a>
+                <a href="#categories" class="font-medium text-gray-600 hover:text-primary transition-colors">系统分类</a>
+                <a href="#popular" class="font-medium text-gray-600 hover:text-primary transition-colors">热门下载</a>
+                <a href="#tutorials" class="font-medium text-gray-600 hover:text-primary transition-colors">安装教程</a>
+                <a href="#faq" class="font-medium text-gray-600 hover:text-primary transition-colors">常见问题</a>
+            </nav>
+            
+            <!-- 搜索框 -->
+            <div class="hidden md:flex items-center">
+                <div class="relative">
+                    <input type="text" placeholder="搜索系统版本..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 w-64">
+                    <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-primary text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#" class="font-medium text-primary py-2">首页</a>
+                <a href="#categories" class="font-medium text-gray-600 py-2 hover:text-primary transition-colors">系统分类</a>
+                <a href="#popular" class="font-medium text-gray-600 py-2 hover:text-primary transition-colors">热门下载</a>
+                <a href="#tutorials" class="font-medium text-gray-600 py-2 hover:text-primary transition-colors">安装教程</a>
+                <a href="#faq" class="font-medium text-gray-600 py-2 hover:text-primary transition-colors">常见问题</a>
+                <div class="relative mt-2">
+                    <input type="text" placeholder="搜索系统版本..." class="w-full px-10 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50">
+                    <i class="fa fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary to-secondary text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h2 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight mb-6">
+                        安全可靠的<br>原厂系统下载平台
+                    </h2>
+                    <p class="text-[clamp(1rem,2vw,1.25rem)] mb-8 text-white/90 max-w-lg">
+                        提供各类厂商和原版系统下载，所有资源经过严格检测，确保安全无病毒，下载直接跳转资源链接。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#categories" class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl">
+                            浏览所有系统
+                        </a>
+                        <a href="#tutorials" class="bg-transparent border-2 border-white text-white hover:bg-white/10 px-6 py-3 rounded-lg font-semibold transition-all">
+                            <i class="fa fa-play-circle mr-2"></i>安装指南
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <img src="https://picsum.photos/id/0/600/400" alt="操作系统展示" class="rounded-xl shadow-2xl w-full">
+                        <div class="absolute -bottom-5 -left-5 bg-white text-primary p-3 rounded-lg shadow-lg">
+                            <div class="flex items-center">
+                                <i class="fa fa-shield text-2xl mr-3"></i>
+                                <div>
+                                    <p class="font-bold">安全认证</p>
+                                    <p class="text-sm text-gray-600">所有文件均经过检测</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 统计数据 -->
+    <section class="py-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-4">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" id="counter-downloads">0</div>
+                    <p class="text-gray-600">累计下载</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" id="counter-systems">0</div>
+                    <p class="text-gray-600">系统版本</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" id="counter-users">0</div>
+                    <p class="text-gray-600">活跃用户</p>
+                </div>
+                <div class="p-4">
+                    <div class="text-3xl md:text-4xl font-bold text-primary mb-2" id="counter-categories">0</div>
+                    <p class="text-gray-600">系统分类</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 系统分类 -->
+    <section id="categories" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">系统分类</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">浏览不同类型的操作系统，每个分类包含多个版本供您选择下载</p>
+            </div>
+            
+            <!-- 分类标签 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button class="category-btn category-active px-5 py-2 rounded-full text-sm font-medium transition-all" data-category="all">
+                    全部系统
+                </button>
+                <button class="category-btn bg-white text-gray-700 hover:bg-primary/10 px-5 py-2 rounded-full text-sm font-medium transition-all" data-category="windows">
+                    <i class="fa fa-windows mr-1"></i> SEEWO
+                </button>
+                <button class="category-btn bg-white text-gray-700 hover:bg-primary/10 px-5 py-2 rounded-full text-sm font-medium transition-all" data-category="macos">
+                    <i class="fa fa-windows mr-1"></i> Xiao'an OS
+                </button>
+                <button class="category-btn bg-white text-gray-700 hover:bg-primary/10 px-5 py-2 rounded-full text-sm font-medium transition-all" data-category="linux">
+                    <i class="fa fa-windows mr-1"></i> Windows
+                </button>
+                <button class="category-btn bg-white text-gray-700 hover:bg-primary/10 px-5 py-2 rounded-full text-sm font-medium transition-all" data-category="android">
+                    <i class="fa fa-linux mr-1"></i> Liunx
+                </button>
+                <button class="category-btn bg-white text-gray-700 hover:bg-primary/10 px-5 py-2 rounded-full text-sm font-medium transition-all" data-category="tools">
+                    <i class="fa fa-wrench mr-1"></i> 工具软件
+                </button>
+            </div>
+            
+            <!-- Windows 系统版本 -->
+            <div class="category-content" id="windows-content">
+                <h3 class="text-xl font-bold mb-6 text-primary flex items-center">
+                    <i class="fa fa-windows mr-2"></i> SEEWO原厂系统包
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Windows 11 专业版 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="relative">
+                            <img src="img/Image_1755093177152.png" alt="Windows 11 专业版" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+                                8代机
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xl font-bold">MT81A-HX-Win11Pro(UEFI)-NVME</h4>
+                                <span class="text-sm bg-red-100 text-white-800 px-2 py-1 rounded">NEW</span>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                版本号: 24H2 | 64位 | 官方版 | TPM2.0 | 支持UEFI启动
+                            </p>
+                            <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                                <div><i class="fa fa-download mr-1"></i> 128,456 次下载</div>
+                                <div><i class="fa fa-calendar mr-1"></i> 2025-08-20</div>
+                                <div><i class="fa fa-file-zip-o mr-1"></i> 9.51GB</div>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="#" target="_blank" class="flex-1 bg-primary hover:bg-secondary text-white text-center px-4 py-2 rounded-lg font-medium transition-colors">
+                                    <i class="fa fa-download mr-1"></i> 立即下载
+                                </a>
+                                <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-lg transition-colors">
+                                    <i class="fa fa-info"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Windows 10 企业版 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="relative">
+                            <img src="img/Image_1755093177152.png" alt="Windows 10 企业版" class="w-full h-48 object-cover">
+							<div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+							    7代机
+							</div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xl font-bold">MT71A-HX-Win10Pro(22H2)-SATA</h4>
+                                <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">稳定</span>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                版本号: 22H2 | 64位 | 官方版 | 内涵驱动 | 安全增强
+                            </p>
+                            <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                                <div><i class="fa fa-download mr-1"></i> 95,214 次下载</div>
+                                <div><i class="fa fa-calendar mr-1"></i> 2023-10-28</div>
+                                <div><i class="fa fa-file-zip-o mr-1"></i> 5.91GB</div>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="#" target="_blank" class="flex-1 bg-primary hover:bg-secondary text-white text-center px-4 py-2 rounded-lg font-medium transition-colors">
+                                    <i class="fa fa-download mr-1"></i> 立即下载
+                                </a>
+                                <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-lg transition-colors">
+                                    <i class="fa fa-info"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Windows 7 旗舰版 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="relative">
+                            <img src="img/Image_1755093177152.png" alt="Windows 7 旗舰版" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-amber-500 text-white text-sm font-bold px-3 py-1 rounded-full">
+                                6代机
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xl font-bold">MT61A-HX-Win10Pro(2004)-SATA</h4>
+                                <span class="text-sm bg-gray-100 text-gray-800 px-2 py-1 rounded">稳定</span>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                版本号: 2004 | 64位 | 2004 | 内涵驱动 | 安全更新
+                            </p>
+                            <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                                <div><i class="fa fa-download mr-1"></i> 78,342 次下载</div>
+                                <div><i class="fa fa-calendar mr-1"></i> 2024-01-23</div>
+                                <div><i class="fa fa-file-zip-o mr-1"></i> 7.02GB</div>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="#" target="_blank" class="flex-1 bg-primary hover:bg-secondary text-white text-center px-4 py-2 rounded-lg font-medium transition-colors">
+                                    <i class="fa fa-download mr-1"></i> 立即下载
+                                </a>
+                                <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-lg transition-colors">
+                                    <i class="fa fa-info"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+					
+					<div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+					    <div class="relative">
+					        <img src="img/Image_1755093177152.png" alt="Windows 7 旗舰版" class="w-full h-48 object-cover">
+					        <div class="absolute top-4 right-4 bg-amber-500 text-white text-sm font-bold px-3 py-1 rounded-full">
+					            5代机
+					        </div>
+					    </div>
+					    <div class="p-6">
+					        <div class="flex items-center justify-between mb-3">
+					            <h4 class="text-xl font-bold">MT51A-HX-Win10Pro(2004)-SATA</h4>
+					            <span class="text-sm bg-gray-100 text-gray-800 px-2 py-1 rounded">稳定</span>
+					        </div>
+					        <p class="text-gray-600 mb-4 text-sm">
+					            版本号: 2004 | 64位 | 专业版 | 内涵驱动 | 安全更新
+					        </p>
+					        <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+					            <div><i class="fa fa-download mr-1"></i> 78,342 次下载</div>
+					            <div><i class="fa fa-calendar mr-1"></i> 2023-12-24</div>
+					            <div><i class="fa fa-file-zip-o mr-1"></i> 7.02GB</div>
+					        </div>
+					        <div class="flex gap-3">
+					            <a href="#" target="_blank" class="flex-1 bg-primary hover:bg-secondary text-white text-center px-4 py-2 rounded-lg font-medium transition-colors">
+					                <i class="fa fa-download mr-1"></i> 立即下载
+					            </a>
+					            <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-lg transition-colors">
+					                <i class="fa fa-info"></i>
+					            </a>
+					        </div>
+					    </div>
+					</div>
+					<div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+					    <div class="relative">
+					        <img src="img/Image_1755093177152.png" alt="Windows 7 旗舰版" class="w-full h-48 object-cover">
+					        <div class="absolute top-4 right-4 bg-amber-500 text-white text-sm font-bold px-3 py-1 rounded-full">
+					            4代机
+					        </div>
+					    </div>
+					    <div class="p-6">
+					        <div class="flex items-center justify-between mb-3">
+					            <h4 class="text-xl font-bold">MT41A-HX-Win10Pro(2004)-SATA</h4>
+					            <span class="text-sm bg-gray-100 text-gray-800 px-2 py-1 rounded">稳定</span>
+					        </div>
+					        <p class="text-gray-600 mb-4 text-sm">
+					            版本号: 2004 | 64位 | 专业版 | 集成驱动 | 安全更新
+					        </p>
+					        <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+					            <div><i class="fa fa-download mr-1"></i> 78,342 次下载</div>
+					            <div><i class="fa fa-calendar mr-1"></i> 2024-01-12</div>
+					            <div><i class="fa fa-file-zip-o mr-1"></i> 7.21GB</div>
+					        </div>
+					        <div class="flex gap-3">
+					            <a href="#" target="_blank" class="flex-1 bg-primary hover:bg-secondary text-white text-center px-4 py-2 rounded-lg font-medium transition-colors">
+					                <i class="fa fa-download mr-1"></i> 立即下载
+					            </a>
+					            <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-lg transition-colors">
+					                <i class="fa fa-info"></i>
+					            </a>
+					        </div>
+					    </div>
+					</div>
+                </div>
+            </div>
+            
+            <!-- macOS 系统版本 -->
+            <div class="category-content hidden" id="macos-content">
+                <h3 class="text-xl font-bold mb-6 text-primary flex items-center">
+                    <i class="fa fa-windows mr-2"></i> Xiao'an OS
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- macOS Ventura -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="relative">
+                            <img src="img/img0_1920x1200.jpg" alt="macOS Ventura" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+                                最新版
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xl font-bold">Xiao'an OS 10</h4>
+                                <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded">推荐</span>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                版本号: 10.0.19045 | 完整版 | 支持ARM/X86/X64 CPU
+                            </p>
+                            <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                                <div><i class="fa fa-download mr-1"></i> 65,421 次购买</div>
+                                <div><i class="fa fa-calendar mr-1"></i> 2025-07-01更新</div>
+                                <div><i class="fa fa-file-zip-o mr-1"></i> 7.23GB</div>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="seewo.html" target="_blank" class="flex-1 bg-primary hover:bg-secondary text-white text-center px-4 py-2 rounded-lg font-medium transition-colors">
+                                    <i class="fa fa-download mr-1"></i> 立即购买
+                                </a>
+                                <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-lg transition-colors">
+                                    <i class="fa fa-info"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Linux 系统版本 -->
+            <div class="category-content hidden" id="linux-content">
+                <h3 class="text-xl font-bold mb-6 text-primary flex items-center">
+                    <i class="fa fa-windows mr-2"></i> MSDN原版Windows 系统
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Ubuntu 22.04 LTS -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="relative">
+                            <img src="img/img0_1920x1200.jpg" alt="Ubuntu 22.04 LTS" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xl font-bold">Windows11 24H2</h4>
+                                <span class="text-sm bg-green-100 text-green-800 px-2 py-1 rounded">推荐</span>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                24H2 | 64位 | 桌面版 | 多合一版 | TPM2.0
+                            </p>
+                            <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                                <div><i class="fa fa-download mr-1"></i> 58,741 次下载</div>
+                                <div><i class="fa fa-calendar mr-1"></i> 2023-11-08</div>
+                                <div><i class="fa fa-file-zip-o mr-1"></i> 3.8GB</div>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="#" target="_blank" class="flex-1 bg-primary hover:bg-secondary text-white text-center px-4 py-2 rounded-lg font-medium transition-colors">
+                                    <i class="fa fa-download mr-1"></i> 立即下载
+                                </a>
+                                <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-lg transition-colors">
+                                    <i class="fa fa-info"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CentOS 7 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="relative">
+                            <img src="https://picsum.photos/id/7/600/300" alt="CentOS 7" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-xl font-bold">Windows10</h4>
+                                <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">推荐</span>
+                            </div>
+                            <p class="text-gray-600 mb-4 text-sm">
+                                版本号: 22H2 | 64位 | 多合一版 | 稳定可靠 | 长期支持
+                            </p>
+                            <div class="flex justify-between items-center text-sm text-gray-500 mb-4">
+                                <div><i class="fa fa-download mr-1"></i> 32,564 次下载</div>
+                                <div><i class="fa fa-calendar mr-1"></i> 2023-09-22</div>
+                                <div><i class="fa fa-file-zip-o mr-1"></i> 4.2GB</div>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="#" target="_blank" class="flex-1 bg-primary hover:bg-secondary text-white text-center px-4 py-2 rounded-lg font-medium transition-colors">
+                                    <i class="fa fa-download mr-1"></i> 立即下载
+                                </a>
+                                <a href="#" class="bg-gray-100 hover:bg-gray-200 text-gray-700 p-2 rounded-lg transition-colors">
+                                    <i class="fa fa-info"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 其他分类内容省略，结构类似 -->
+            <div class="category-content hidden" id="android-content">
+                <h3 class="text-xl font-bold mb-6 text-primary flex items-center">
+                    <i class="fa fa-android mr-2"></i> Linux 系统
+                </h3>
+                <div class="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <i class="fa fa-android text-6xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500">Linux 系统版本内容正在整理中，敬请期待...</p>
+                </div>
+            </div>
+            
+            <div class="category-content hidden" id="tools-content">
+                <h3 class="text-xl font-bold mb-6 text-primary flex items-center">
+                    <i class="fa fa-wrench mr-2"></i> 工具软件
+                </h3>
+                <div class="bg-gray-50 border border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <i class="fa fa-wrench text-6xl text-gray-300 mb-4"></i>
+                    <p class="text-gray-500">工具软件内容正在整理中，敬请期待...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门下载 -->
+    <section id="popular" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">热门下载</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">本周最受欢迎的系统版本，下载量和用户评价领先</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 热门下载项1 -->
+                <div class="bg-gray-50 rounded-xl p-4 flex items-center card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mr-4">
+                        <i class="fa fa-windows text-2xl text-primary"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold mb-1">Windows 11 专业版</h4>
+                        <p class="text-sm text-gray-500 mb-2">24H2 | 64位</p>
+                        <div class="flex items-center text-amber-500 text-xs mb-2">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <span class="text-gray-500 ml-1">(4.8)</span>
+                        </div>
+                        <a href="#" target="_blank" class="text-sm text-primary hover:text-secondary transition-colors">
+                            立即下载 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 热门下载项2 -->
+                <div class="bg-gray-50 rounded-xl p-4 flex items-center card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mr-4">
+                        <i class="fa fa-windows text-2xl text-primary"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold mb-1">Xiao'an OS10</h4>
+                        <p class="text-sm text-gray-500 mb-2">19045 | 完整版</p>
+                        <div class="flex items-center text-amber-500 text-xs mb-2">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                            <span class="text-gray-500 ml-1">(4.9)</span>
+                        </div>
+                        <a href="seewo.html" target="_blank" class="text-sm text-primary hover:text-secondary transition-colors">
+                            立即购买 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 热门下载项3 -->
+                <div class="bg-gray-50 rounded-xl p-4 flex items-center card-hover">
+                    <div class="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mr-4">
+                        <i class="fa fa-windows text-2xl text-primary"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold mb-1">MT81A-HX-Win11Pro(UEFI)-NVME</h4>
+                        <p class="text-sm text-gray-500 mb-2">官方版 | 64位</p>
+                        <div class="flex items-center text-amber-500 text-xs mb-2">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <span class="text-gray-500 ml-1">(4.7)</span>
+                        </div>
+                        <a href="#" target="_blank" class="text-sm text-primary hover:text-secondary transition-colors">
+                            立即下载 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 安装教程 -->
+    <section id="tutorials" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">安装教程</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">详细的操作系统安装指南，帮助您顺利完成系统安装</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 教程1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="img/img0_1920x1200.jpg" alt="U盘安装Windows 11教程" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
+                                <i class="fa fa-play text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2">U盘安装Windows详细教程</h4>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            从制作启动盘到完成系统安装的全流程教程，适合新手操作
+                        </p>
+                        <a href="https://www.bilibili.com/video/BV1UJKHz6EyH/?spm_id_from=333.337.search-card.all.click&vd_source=ccc33624f760a85cc3be44469b846705" class="text-primary hover:text-secondary text-sm font-medium transition-colors">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 教程2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="img/Image_1755093177152.png" alt="macOS Ventura升级指南" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
+                                <i class="fa fa-play text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2">SEEWO 系统包安装指南</h4>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            适用于MT41及以上机型
+                        </p>
+                        <a href="https://www.bilibili.com/video/BV1UJKHz6EyH/?spm_id_from=333.337.search-card.all.click&vd_source=ccc33624f760a85cc3be44469b846705" class="text-primary hover:text-secondary text-sm font-medium transition-colors">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 教程3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                    <div class="relative">
+                        <img src="img/img102.jpg" alt="双系统安装教程" class="w-full h-48 object-cover">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                            <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
+                                <i class="fa fa-play text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="text-lg font-bold mb-2">Windows与Linux双系统安装</h4>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            教您如何在一台电脑上安装Windows和Linux两个操作系统
+                        </p>
+                        <a href="https://www.bilibili.com/video/BV1hL411r7p2/?spm_id_from=333.337.search-card.all.click" class="text-primary hover:text-secondary text-sm font-medium transition-colors">
+                            查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section id="faq" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">常见问题</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">关于系统下载和安装的常见问题解答</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto">
+                <div class="space-y-4">
+                    <!-- 问题1 -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button class="faq-toggle w-full flex justify-between items-center p-4 text-left font-medium focus:outline-none">
+                            <span>下载的系统文件是否安全，有无病毒？</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-4 pb-4 text-gray-600">
+                            <p>我们所有的系统文件均来自官方渠道或经过严格验证的来源，每一个文件都经过多重杀毒软件扫描，确保不含病毒、木马等恶意程序。但为了安全起见，建议您下载后再次进行本地杀毒扫描。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题2 -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button class="faq-toggle w-full flex justify-between items-center p-4 text-left font-medium focus:outline-none">
+                            <span>下载的系统是否需要激活？如何激活？</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-4 pb-4 text-gray-600">
+                            <p>我们提供的部分系统镜像已包含激活工具，具体请查看每个系统的说明。对于需要激活的系统，我们会提供详细的激活教程。请注意，建议您支持正版软件，使用合法途径获取的激活密钥。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题3 -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button class="faq-toggle w-full flex justify-between items-center p-4 text-left font-medium focus:outline-none">
+                            <span>如何制作系统启动盘？</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-4 pb-4 text-gray-600">
+                            <p>您可以使用 Rufus、UltraISO 等工具制作系统启动盘。具体步骤：1. 准备一个至少8GB的U盘；2. 下载并安装启动盘制作工具；3. 打开工具，选择下载好的系统镜像文件和U盘；4. 点击开始制作，等待完成后即可使用该U盘启动电脑进行系统安装。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 问题4 -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button class="faq-toggle w-full flex justify-between items-center p-4 text-left font-medium focus:outline-none">
+                            <span>安装系统前需要做哪些准备工作？</span>
+                            <i class="fa fa-plus text-primary transition-transform duration-300"></i>
+                        </button>
+                        <div class="faq-content hidden px-4 pb-4 text-gray-600">
+                            <p>安装系统前建议：1. 备份重要数据，避免数据丢失；2. 检查电脑硬件是否满足系统最低要求；3. 准备好系统启动盘或安装文件；4. 确保电脑电量充足（笔记本电脑）；5. 了解电脑的启动快捷键，以便从U盘或光盘启动。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 通知区域 -->
+    <section class="py-12 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">订阅系统更新通知</h3>
+                    <p class="text-white/80">第一时间获取最新系统版本发布和更新信息</p>
+                </div>
+                <div class="w-full md:w-auto">
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="email" placeholder="请输入您的邮箱地址" class="px-4 py-3 rounded-lg focus:outline-none text-gray-800 w-full sm:w-64">
+                        <button class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap">
+                            立即订阅
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-download text-primary text-2xl"></i>
+                        <h3 class="text-xl font-bold">筱安下载站</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        提供安全可靠的操作系统下载服务，所有资源经过严格检测，让您下载无忧。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-wechat"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-colors">
+                            <i class="fa fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">系统分类</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#windows-content" class="text-gray-400 hover:text-primary transition-colors">SEEWO</a></li>
+                        <li><a href="#macos-content" class="text-gray-400 hover:text-primary transition-colors">Xiao'an OS</a></li>
+                        <li><a href="#linux-content" class="text-gray-400 hover:text-primary transition-colors">Windows 系统</a></li>
+                        <li><a href="#android-content" class="text-gray-400 hover:text-primary transition-colors">Linux 系统</a></li>
+                        <li><a href="#tools-content" class="text-gray-400 hover:text-primary transition-colors">工具软件</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">帮助中心</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">下载教程</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">安装指南</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">常见问题</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">联系我们</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">意见反馈</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">关于我们</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-colors">网站介绍</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">免责声明</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">隐私政策</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors">使用条款</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <p>CopyRight © 2025 筱安下载站 版权所有 | 本站资源仅供学习交流使用，请在24小时内删除</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 分类切换
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const categoryContents = document.querySelectorAll('.category-content');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 移除所有按钮的活跃状态
+                categoryBtns.forEach(b => b.classList.remove('category-active'));
+                // 给当前按钮添加活跃状态
+                this.classList.add('category-active');
+                
+                const category = this.getAttribute('data-category');
+                
+                // 隐藏所有内容
+                categoryContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // 显示对应分类内容，"all" 显示第一个分类
+                if (category === 'all') {
+                    document.getElementById('windows-content').classList.remove('hidden');
+                } else {
+                    document.getElementById(`${category}-content`).classList.remove('hidden');
+                }
+            });
+        });
+        
+        // 常见问题折叠效果
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('fa-plus');
+                icon.classList.toggle('fa-minus');
+                icon.classList.toggle('rotate-45');
+            });
+        });
+        
+        // 数字计数动画
+        function animateCounter(elementId, target, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    clearInterval(timer);
+                    element.textContent = target.toLocaleString();
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 16);
+        }
+        
+        // 当元素进入视口时触发动画
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter('counter-downloads', 1256842);
+                    animateCounter('counter-systems', 148);
+                    animateCounter('counter-users', 896542);
+                    animateCounter('counter-categories', 12);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.getElementById('counter-downloads'));
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动菜单（如果打开）
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+    

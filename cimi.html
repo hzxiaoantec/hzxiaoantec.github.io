@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>筱安科技安全支付中心</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome图标 -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义主题 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wechat: '#07C160',
+            alipay: '#1677FF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      /* 自定义工具类 */
+      .content-auto {
+        content-visibility: auto;
+      }
+      .bg-blur {
+        backdrop-filter: blur(10px);
+      }
+      .qr-container {
+        @apply fixed inset-0 bg-black/70 flex items-center justify-center z-50 opacity-0 pointer-events-none transition-opacity duration-300;
+      }
+      .qr-container.active {
+        @apply opacity-100 pointer-events-auto;
+      }
+      .qr-content {
+        @apply bg-white p-6 rounded-2xl shadow-2xl transform scale-95 transition-transform duration-300;
+      }
+      .qr-container.active .qr-content {
+        @apply scale-100;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+  <!-- 背景图片 -->
+  <div class="fixed inset-0 z-0">
+    <img src="img/img0_1920x1200.jpg" alt="Windows 11壁纸" 
+         class="w-full h-full object-cover blur-md">
+  </div>
+  
+  <!-- 主内容区 -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4 md:p-[180px]">
+    <!-- 前景容器 -->
+    <div class="w-full max-w-3xl bg-white/30 bg-blur rounded-[20px] p-8 shadow-2xl transition-all duration-500 hover:shadow-3xl">
+      <div class="text-center mb-10">
+        <h1 class="text-[clamp(1.8rem,5vw,2.5rem)] font-bold text-gray-800 mb-2">选择支付方式</h1>
+        <p class="text-gray-700 text-lg">请选择您偏好的支付方式完成付款</p>
+      </div>
+      
+      <!-- 支付选项 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <!-- 微信支付 -->
+        <div class="payment-option group">
+          <button id="wechatPayBtn" class="w-full bg-white/80 hover:bg-wechat/10 rounded-xl p-6 flex items-center justify-between transition-all duration-300 border-2 border-transparent group-hover:border-wechat/50 shadow-lg hover:shadow-xl">
+            <div class="flex items-center space-x-4">
+              <div class="w-16 h-16 rounded-full bg-wechat/10 flex items-center justify-center">
+                <i class="fa fa-weixin text-3xl text-wechat"></i>
+              </div>
+              <div class="text-left">
+                <h3 class="text-xl font-semibold text-gray-800 group-hover:text-wechat transition-colors">微信支付</h3>
+                <p class="text-gray-600">安全快捷的支付方式</p>
+              </div>
+            </div>
+            <i class="fa fa-arrow-right text-gray-400 group-hover:text-wechat transition-colors"></i>
+          </button>
+        </div>
+        
+        <!-- 支付宝支付 -->
+        <div class="payment-option group">
+          <button id="alipayBtn" class="w-full bg-white/80 hover:bg-alipay/10 rounded-xl p-6 flex items-center justify-between transition-all duration-300 border-2 border-transparent group-hover:border-alipay/50 shadow-lg hover:shadow-xl">
+            <div class="flex items-center space-x-4">
+              <div class="w-16 h-16 rounded-full bg-alipay/10 flex items-center justify-center">
+                <i class="fa fa-credit-card text-3xl text-alipay"></i>
+              </div>
+              <div class="text-left">
+                <h3 class="text-xl font-semibold text-gray-800 group-hover:text-alipay transition-colors">支付宝支付</h3>
+                <p class="text-gray-600">便捷高效的支付体验</p>
+              </div>
+            </div>
+            <i class="fa fa-arrow-right text-gray-400 group-hover:text-alipay transition-colors"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- 订单信息 -->
+      <div class="bg-white/50 rounded-xl p-6 mb-8">
+        <h2 class="text-xl font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200">订单信息</h2>
+        <div class="space-y-3">
+          <div class="flex justify-between">
+            <span class="text-gray-600">商品名称</span>
+            <span class="font-medium">Zai+Cimi 2025 游戏主机</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">订单编号</span>
+            <span id="orderNumber" class="font-medium">加载中...</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">创建时间</span>
+            <span id="orderTime" class="font-medium">加载中...</span>
+          </div>
+          <div class="flex justify-between pt-3 mt-3 border-t border-gray-200">
+            <span class="text-lg font-semibold text-gray-800">支付金额</span>
+            <span class="text-lg font-bold text-red-600">¥24725.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 作者二维码 -->
+    <div class="mt-8 bg-white/30 bg-blur rounded-xl p-4 text-center max-w-xs w-full">
+      <p class="text-gray-800 mb-2 font-medium">作者二维码</p>
+      <div class="bg-white p-2 inline-block rounded-lg">
+        <img src="img/IMG_20250710_090115.png" alt="作者二维码" class="w-32 h-32">
+      </div>
+    </div>
+  </main>
+  
+  <!-- 页脚 -->
+  <footer class="relative z-10 text-center text-gray-700 py-4 px-4">
+    <p>Copyright &copy; 2025 Xiao'an Std. All Rights Reserved</p>
+  </footer>
+  
+  <!-- 微信支付二维码弹窗 -->
+  <div id="wechatQr" class="qr-container">
+    <div class="qr-content">
+      <div class="text-center">
+        <h3 class="text-2xl font-bold text-wechat mb-4">微信支付</h3>
+        <p class="text-gray-600 mb-6">请使用微信扫描下方二维码完成支付</p>
+        <div class="bg-white p-3 inline-block rounded-lg mb-4">
+          <img src="img/wx24725.png" alt="微信支付二维码" class="w-64 h-64">
+        </div>
+        <p class="text-gray-500 text-sm">支付金额：¥24725.00</p>
+        <button class="close-qr mt-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-6 rounded-full transition-colors">
+          关闭
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 支付宝支付二维码弹窗 -->
+  <div id="alipayQr" class="qr-container">
+    <div class="qr-content">
+      <div class="text-center">
+        <h3 class="text-2xl font-bold text-alipay mb-4">支付宝支付</h3>
+        <p class="text-gray-600 mb-6">请使用支付宝扫描下方二维码完成支付</p>
+        <div class="bg-white p-3 inline-block rounded-lg mb-4">
+          <img src="img/zfb24725.jpg" alt="支付宝支付二维码" class="w-64 h-64">
+        </div>
+        <p class="text-gray-500 text-sm">支付金额：¥24725.00</p>
+        <button class="close-qr mt-6 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-6 rounded-full transition-colors">
+          关闭
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // 生成订单编号：KGEB-日期-6位随机数（例如：KGEB-20250715-123456）
+    function generateOrderNumber() {
+      const now = new Date();
+      // 获取日期部分（年月日，不带分隔符）
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const dateStr = `${year}${month}${day}`;
+      
+      // 生成6位随机数
+      const randomNum = Math.floor(100000 + Math.random() * 900000);
+      
+      // 组合成订单编号（格式：KGEB-日期-6位随机数）
+      return `KGEB-${dateStr}-${randomNum}`;
+    }
+    
+    // 自动获取并格式化当前时间作为订单创建时间
+    function formatCurrentTime() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      
+      return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    }
+    
+    // 页面加载时初始化订单信息
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('orderNumber').textContent = generateOrderNumber();
+      document.getElementById('orderTime').textContent = formatCurrentTime();
+    });
+    
+    // 支付弹窗控制
+    const wechatPayBtn = document.getElementById('wechatPayBtn');
+    const alipayBtn = document.getElementById('alipayBtn');
+    const wechatQr = document.getElementById('wechatQr');
+    const alipayQr = document.getElementById('alipayQr');
+    const closeButtons = document.querySelectorAll('.close-qr');
+    
+    // 打开微信支付二维码
+    wechatPayBtn.addEventListener('click', () => {
+      wechatQr.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+    
+    // 打开支付宝支付二维码
+    alipayBtn.addEventListener('click', () => {
+      alipayQr.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+    
+    // 关闭二维码弹窗
+    closeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        wechatQr.classList.remove('active');
+        alipayQr.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    });
+    
+    // 点击弹窗外部关闭
+    wechatQr.addEventListener('click', (e) => {
+      if (e.target === wechatQr) {
+        wechatQr.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+    
+    alipayQr.addEventListener('click', (e) => {
+      if (e.target === alipayQr) {
+        alipayQr.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+    
+    // 响应式调整
+    function adjustLayout() {
+      const viewportWidth = window.innerWidth;
+      const mainContent = document.querySelector('main');
+      
+      // 根据屏幕宽度调整内边距
+      if (viewportWidth < 768) {
+        mainContent.classList.remove('p-[180px]');
+        mainContent.classList.add('p-4');
+      } else {
+        mainContent.classList.remove('p-4');
+        mainContent.classList.add('p-[180px]');
+      }
+    }
+    
+    // 初始化布局
+    adjustLayout();
+    // 窗口大小改变时调整布局
+    window.addEventListener('resize', adjustLayout);
+  </script>
+</body>
+</html>

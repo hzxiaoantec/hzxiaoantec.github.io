@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浙江（杭州）筱安电子信息科技有限公司</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 引入Google字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义颜色和字体 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'klein-blue': '#002FA7',
+            'klein-light': '#1E40AF',
+            'klein-dark': '#031956',
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-transform {
+        transition-property: transform;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 300ms;
+      }
+      .hover-lift {
+        @apply hover:-translate-y-1 transition-all duration-300;
+      }
+    }
+  </style>
+  
+  <style>
+    /* 基础动画定义 */
+    .fade-in {
+      animation: fadeIn 0.8s ease-in forwards;
+      opacity: 0;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* 延迟动画 */
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    
+    /* 滚动进度条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #002FA7;
+      border-radius: 3px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1E40AF;
+    }
+  </style>
+</head>
+
+<body class="font-inter text-gray-800 bg-white overflow-x-hidden">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-klein-blue rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-xl">X</span>
+          </div>
+          <span class="text-klein-blue font-bold text-xl md:text-2xl">筱安科技</span>
+        </a>
+        
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#about" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">关于我们</a>
+          <a href="#services" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">服务</a>
+          <a href="#team" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">团队</a>
+          <a href="#testimonials" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">客户评价</a>
+		  <a href="seewo.html" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">个人系统下载</a>
+		  <a href="pc.html" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">PC解决方案</a>
+		  <a href="download.html" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">筱安下载站</a>
+          <a href="#contact" class="bg-klein-blue hover:bg-klein-light text-white px-5 py-2 rounded-lg transition-colors">联系我们</a>
+        </nav>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="menu-toggle" class="md:hidden text-gray-700 focus:outline-none">
+          <i class="fa fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
+      <div class="container mx-auto px-4 py-3 space-y-3">
+        <a href="#about" class="block text-gray-700 hover:text-klein-blue font-medium py-2 transition-colors">关于我们</a>
+        <a href="#services" class="block text-gray-700 hover:text-klein-blue font-medium py-2 transition-colors">服务</a>
+        <a href="#team" class="block text-gray-700 hover:text-klein-blue font-medium py-2 transition-colors">团队</a>
+        <a href="#testimonials" class="block text-gray-700 hover:text-klein-blue font-medium py-2 transition-colors">客户评价</a>
+		<a href="seewo.html" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">个人系统下载</a>
+		<a href="pc.html" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">PC解决方案</a>
+		<a href="download.html" class="text-gray-700 hover:text-klein-blue font-medium transition-colors">筱安下载站</a>
+        <a href="#contact" class="block bg-klein-blue hover:bg-klein-light text-white px-5 py-2 rounded-lg text-center transition-colors">联系我们</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区域 -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-white to-blue-50">
+    <!-- 背景装饰元素 -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+      <div class="absolute top-1/4 -left-20 w-64 h-64 bg-klein-blue/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/3 right-10 w-96 h-96 bg-klein-blue/5 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-klein-blue/5 rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="fade-in">
+          <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight text-gray-900 mb-6">
+            筱安科技<br>
+            <span class="text-klein-blue">创新计算机行业新未来</span>
+          </h1>
+          <p class="text-lg text-gray-600 mb-8 max-w-lg">
+            我们提供前沿的技术解决方案，拥有强大的服务团队和完整的服务体系，提升核心竞争力，共创商业新价值。
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#services" class="bg-klein-blue hover:bg-klein-light text-white px-8 py-3 rounded-lg font-medium transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
+              了解我们的服务
+            </a>
+            <a href="#contact" class="bg-white border border-klein-blue text-klein-blue hover:bg-blue-50 px-8 py-3 rounded-lg font-medium transition-all shadow-md hover:shadow-lg hover:-translate-y-1">
+              联系我们
+            </a>
+          </div>
+          
+          <!-- 信任标志 -->
+          <div class="mt-12">
+            <p class="text-sm text-gray-500 mb-4">受到行业领先企业的信任</p>
+            <div class="flex flex-wrap items-center gap-8 opacity-70">
+              <div class="h-8"><i class="fa fa-building text-2xl text-gray-400"></i></div>
+              <div class="h-8"><i class="fa fa-industry text-2xl text-gray-400"></i></div>
+              <div class="h-8"><i class="fa fa-bank text-2xl text-gray-400"></i></div>
+              <div class="h-8"><i class="fa fa-shopping-bag text-2xl text-gray-400"></i></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="relative fade-in delay-300">
+          <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
+            <img src="img/img0_1920x1200.jpg" alt="创新科技团队协作场景" class="w-full h-auto">
+          </div>
+          <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-klein-blue rounded-lg -z-10"></div>
+          <div class="absolute -top-6 -right-6 w-32 h-32 border-4 border-klein-blue rounded-lg -z-10"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 向下滚动指示 -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-klein-blue animate-bounce">
+      <a href="#about" aria-label="向下滚动到关于我们">
+        <i class="fa fa-chevron-down text-2xl"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- 关于我们 -->
+  <section id="about" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-element">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-gray-900 mb-4">关于我们</h2>
+        <div class="w-20 h-1 bg-klein-blue mx-auto mb-6"></div>
+        <p class="text-gray-600 text-lg">筱安科技成立于2022年，是一家专注于新型计算机行业全能型服务的优秀科技公司。</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="relative reveal-element">
+          <img src="img/img102.jpg" alt="公司办公环境" class="w-full h-auto rounded-xl shadow-xl">
+          <div class="absolute -bottom-8 -right-8 bg-klein-blue text-white p-6 rounded-lg shadow-lg">
+            <p class="text-4xl font-bold">2+</p>
+            <p class="text-sm">年行业经验</p>
+          </div>
+        </div>
+        
+        <div class="reveal-element delay-200">
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">我们的故事</h3>
+          <p class="text-gray-600 mb-6">
+            筱安科技由一群充满激情的技术专家创立，我们坚信技术创新能够驱动企业发展。多年来，我们已为多家企业/培训机构/学校等提供了专业的数字化解决方案，帮助他们在激烈的市场竞争中脱颖而出。
+          </p>
+          
+          <div class="space-y-4 mb-8">
+            <div class="flex items-start">
+              <div class="bg-klein-blue/10 p-2 rounded-lg mr-4">
+                <i class="fa fa-check text-klein-blue"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">我们的使命</h4>
+                <p class="text-gray-600">通过技术创新赋能企业，推动行业进步与社会发展</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="bg-klein-blue/10 p-2 rounded-lg mr-4">
+                <i class="fa fa-check text-klein-blue"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">我们的愿景</h4>
+                <p class="text-gray-600">成为全球领先的企业数字化转型伙伴</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="bg-klein-blue/10 p-2 rounded-lg mr-4">
+                <i class="fa fa-check text-klein-blue"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900">我们的价值观</h4>
+                <p class="text-gray-600">创新、诚信、合作、卓越</p>
+              </div>
+            </div>
+          </div>
+          
+          <a href="#team" class="inline-flex items-center text-klein-blue font-medium hover:text-klein-light transition-colors">
+            认识我们的团队 <i class="fa fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- 数据统计 -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 reveal-element">
+        <div class="bg-gray-50 p-6 rounded-lg text-center hover-lift">
+          <div class="text-klein-blue text-4xl font-bold mb-2">500+</div>
+          <p class="text-gray-600">合作客户</p>
+        </div>
+        
+        <div class="bg-gray-50 p-6 rounded-lg text-center hover-lift">
+          <div class="text-klein-blue text-4xl font-bold mb-2">1200+</div>
+          <p class="text-gray-600">成功项目</p>
+        </div>
+        
+        <div class="bg-gray-50 p-6 rounded-lg text-center hover-lift">
+          <div class="text-klein-blue text-4xl font-bold mb-2">150+</div>
+          <p class="text-gray-600">专业团队</p>
+        </div>
+        
+        <div class="bg-gray-50 p-6 rounded-lg text-center hover-lift">
+          <div class="text-klein-blue text-4xl font-bold mb-2">25+</div>
+          <p class="text-gray-600">行业覆盖</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务 -->
+  <section id="services" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-element">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-gray-900 mb-4">我们的服务</h2>
+        <div class="w-20 h-1 bg-klein-blue mx-auto mb-6"></div>
+        <p class="text-gray-600 text-lg">我们提供全方位的数字化解决方案，满足企业不同阶段的发展需求。</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 服务卡片1 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift reveal-element">
+          <div class="h-48 overflow-hidden">
+            <img src="img/Image_1755093177152.png" alt="数字化转型咨询" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-klein-blue/10 rounded-lg flex items-center justify-center mb-4">
+              <i class="fa fa-lightbulb-o text-klein-blue text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">外包型维修服务</h3>
+            <p class="text-gray-600 mb-4">
+              结合机构实际情况，制定个性化外包服务内容，提升用户体验，赚得更好的口碑
+            </p>
+            <a href="#contact" class="text-klein-blue font-medium hover:text-klein-light transition-colors inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 服务卡片2 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift reveal-element delay-100">
+          <div class="h-48 overflow-hidden">
+            <img src="img/img0_1920x1200.jpg" alt="软件开发与集成" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-klein-blue/10 rounded-lg flex items-center justify-center mb-4">
+              <i class="fa fa-code text-klein-blue text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">软件开发与集成</h3>
+            <p class="text-gray-600 mb-4">
+              定制开发企业级应用系统，实现现有系统的无缝集成，提升业务流程效率。
+            </p>
+            <a href="#contact" class="text-klein-blue font-medium hover:text-klein-light transition-colors inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 服务卡片3 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift reveal-element delay-200">
+          <div class="h-48 overflow-hidden">
+            <img src="img/mmexport1756090741481.jpg" alt="数据分析与人工智能" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-klein-blue/10 rounded-lg flex items-center justify-center mb-4">
+              <i class="fa fa-bar-chart text-klein-blue text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">智能AiPC实现数字化，智能化，高效化</h3>
+            <p class="text-gray-600 mb-4">
+              内置Ai大模型“筱筱”接入Deepseek深度思考，为您提供最大的价值（仅限于Ai服务器和Core Ultra CPU机型）。
+            </p>
+            <a href="#contact" class="text-klein-blue font-medium hover:text-klein-light transition-colors inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 服务卡片4 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift reveal-element delay-300">
+          <div class="h-48 overflow-hidden">
+            <img src="https://picsum.photos/id/177/600/400" alt="云服务与基础设施" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-klein-blue/10 rounded-lg flex items-center justify-center mb-4">
+              <i class="fa fa-cloud text-klein-blue text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">网络设施一体化解决方案</h3>
+            <p class="text-gray-600 mb-4">
+              提供云迁移、云管理、云优化、安防一体服务，构建弹性、安全、高效的企业IT基础设施。
+            </p>
+            <a href="#contact" class="text-klein-blue font-medium hover:text-klein-light transition-colors inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 服务卡片5 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift reveal-element delay-400">
+          <div class="h-48 overflow-hidden">
+            <img src="img/img34.jpg" alt="网络安全解决方案" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-klein-blue/10 rounded-lg flex items-center justify-center mb-4">
+              <i class="fa fa-shield text-klein-blue text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">网络安全解决方案</h3>
+            <p class="text-gray-600 mb-4">
+              全方位保障企业数据和系统安全，提供风险评估、安全防护和应急响应服务。
+            </p>
+            <a href="#contact" class="text-klein-blue font-medium hover:text-klein-light transition-colors inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 服务卡片6 -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden hover-lift reveal-element delay-500">
+          <div class="h-48 overflow-hidden">
+            <img src="img/img31.jpg" alt="数字化营销服务" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-klein-blue/10 rounded-lg flex items-center justify-center mb-4">
+              <i class="fa fa-line-chart text-klein-blue text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-3">数字化营销服务</h3>
+            <p class="text-gray-600 mb-4">
+              结合数字技术与营销理念，打造全方位的数字化营销体系，提升品牌影响力。
+            </p>
+            <a href="#contact" class="text-klein-blue font-medium hover:text-klein-light transition-colors inline-flex items-center">
+              了解更多 <i class="fa fa-arrow-right ml-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 团队 -->
+  <section id="team" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-element">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-gray-900 mb-4">我们的团队</h2>
+        <div class="w-20 h-1 bg-klein-blue mx-auto mb-6"></div>
+        <p class="text-gray-600 text-lg">由行业资深专家组成的团队，拥有丰富的实战经验和创新思维。</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- 团队成员1 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden group hover-lift reveal-element">
+          <div class="relative overflow-hidden">
+            <img src="img/team1.jpg" alt="沈筱安 - 创始人兼CEO" class="w-full h-80 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6 w-full">
+                <div class="flex justify-center space-x-4">
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-linkedin"></i>
+                  </a>
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-twitter"></i>
+                  </a>
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-envelope"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-bold text-gray-900 mb-1">沈筱安</h3>
+            <p class="text-klein-blue mb-3">创始人兼CEO</p>
+            <p class="text-gray-600 text-sm">
+              前崽崽工作室高级工程师，拥有3年科技行业经验，专注于创新计算机行业新方式。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 团队成员2 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden group hover-lift reveal-element delay-100">
+          <div class="relative overflow-hidden">
+            <img src="img/微信图片_2025-08-29_135516_364.jpg" alt="李华 - 技术总监" class="w-full h-80 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6 w-full">
+                <div class="flex justify-center space-x-4">
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-linkedin"></i>
+                  </a>
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-twitter"></i>
+                  </a>
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-envelope"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-bold text-gray-900 mb-1">施优乐</h3>
+            <p class="text-klein-blue mb-3">技术总监</p>
+            <p class="text-gray-600 text-sm">
+              软件开发专业人员，专注于打造更好的软件生态和用户体验。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 团队成员3 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden group hover-lift reveal-element delay-200">
+          <div class="relative overflow-hidden">
+            <img src="img/微信图片_2025-08-29_135707_118.jpg" alt="王芳 - 市场总监" class="w-full h-80 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6 w-full">
+                <div class="flex justify-center space-x-4">
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-linkedin"></i>
+                  </a>
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-twitter"></i>
+                  </a>
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-envelope"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-bold text-gray-900 mb-1">陈泊远</h3>
+            <p class="text-klein-blue mb-3">市场总监</p>
+            <p class="text-gray-600 text-sm">
+              市场营销专家，曾一次性售出过500W余台机器。
+            </p>
+          </div>
+        </div>
+        
+        <!-- 团队成员4 -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden group hover-lift reveal-element delay-300">
+          <div class="relative overflow-hidden">
+            <img src="https://picsum.photos/id/1012/400/500" alt="赵强 - 运营总监" class="w-full h-80 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+              <div class="p-6 w-full">
+                <div class="flex justify-center space-x-4">
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-linkedin"></i>
+                  </a>
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-twitter"></i>
+                  </a>
+                  <a href="#" class="text-white hover:text-klein-blue transition-colors">
+                    <i class="fa fa-envelope"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-bold text-gray-900 mb-1">空缺</h3>
+            <p class="text-klein-blue mb-3">运营总监</p>
+            <p class="text-gray-600 text-sm">
+              职位空缺
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 客户评价 -->
+  <section id="testimonials" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-element">
+        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-gray-900 mb-4">客户评价</h2>
+        <div class="w-20 h-1 bg-klein-blue mx-auto mb-6"></div>
+        <p class="text-gray-600 text-lg">听听我们的客户怎么说，他们的成功是我们最大的动力。</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- 评价1 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover-lift reveal-element">
+          <div class="text-yellow-400 mb-4">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+          </div>
+          <p class="text-gray-600 italic mb-6">
+            "筱安科技帮助我们完成了全面的数字化转型，不仅提升了运营效率，还为我们开辟了新的业务增长点。他们的专业能力和服务态度令人印象深刻。"
+          </p>
+          <div class="flex items-center">
+            <img src="https://picsum.photos/id/1025/100/100" alt="客户头像" class="w-12 h-12 rounded-full object-cover mr-4">
+            <div>
+              <h4 class="font-bold text-gray-900">刘建国</h4>
+              <p class="text-gray-500 text-sm">某大型制造企业 CEO</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 评价2 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover-lift reveal-element delay-100">
+          <div class="text-yellow-400 mb-4">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+          </div>
+          <p class="text-gray-600 italic mb-6">
+            "与筱安科技的合作是我们做过的最明智的决定之一。他们开发的数据分析系统帮助我们深入了解客户需求，使我们的营销策略更加精准有效。"
+          </p>
+          <div class="flex items-center">
+            <img src="https://picsum.photos/id/1062/100/100" alt="客户头像" class="w-12 h-12 rounded-full object-cover mr-4">
+            <div>
+              <h4 class="font-bold text-gray-900">陈美玲</h4>
+              <p class="text-gray-500 text-sm">某连锁零售企业 营销总监</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 评价3 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover-lift reveal-element delay-200">
+          <div class="text-yellow-400 mb-4">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star-half-o"></i>
+          </div>
+          <p class="text-gray-600 italic mb-6">
+            "筱安科技的安全解决方案为我们的业务运营提供了坚实保障。在他们的帮助下，我们成功通过了多项国际安全认证，赢得了更多客户的信任。"
+          </p>
+          <div class="flex items-center">
+            <img src="https://picsum.photos/id/1074/100/100" alt="客户头像" class="w-12 h-12 rounded-full object-cover mr-4">
+            <div>
+              <h4 class="font-bold text-gray-900">林志强</h4>
+              <p class="text-gray-500 text-sm">某金融科技公司 技术负责人</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们 -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal-element">
+          <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-gray-900 mb-4">联系我们</h2>
+          <div class="w-20 h-1 bg-klein-blue mb-6"></div>
+          <p class="text-gray-600 text-lg mb-8">
+            无论您有任何疑问或需求，我们的团队都将随时为您提供专业的支持和服务。
+          </p>
+          
+          <div class="space-y-6 mb-8">
+            <div class="flex items-start">
+              <div class="bg-klein-blue/10 p-3 rounded-lg mr-4">
+                <i class="fa fa-map-marker text-klein-blue"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-1">公司地址</h4>
+                <p class="text-gray-600">浙江省杭州市上城区</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="bg-klein-blue/10 p-3 rounded-lg mr-4">
+                <i class="fa fa-phone text-klein-blue"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-1">联系电话</h4>
+                <p class="text-gray-600">13819187940</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="bg-klein-blue/10 p-3 rounded-lg mr-4">
+                <i class="fa fa-envelope text-klein-blue"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-1">电子邮箱</h4>
+                <p class="text-gray-600">ZaiOS_Studio123@outlook.com</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="bg-klein-blue/10 p-3 rounded-lg mr-4">
+                <i class="fa fa-clock-o text-klein-blue"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-1">工作时间</h4>
+                <p class="text-gray-600">周一至周五: 9:00 - 17:00</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-klein-blue text-white rounded-full flex items-center justify-center hover:bg-klein-light transition-colors">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-klein-blue text-white rounded-full flex items-center justify-center hover:bg-klein-light transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-klein-blue text-white rounded-full flex items-center justify-center hover:bg-klein-light transition-colors">
+              <i class="fa fa-linkedin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-klein-blue text-white rounded-full flex items-center justify-center hover:bg-klein-light transition-colors">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="reveal-element delay-200">
+          <form class="bg-gray-50 p-8 rounded-xl shadow-lg">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">发送消息</h3>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-klein-blue focus:border-transparent transition-colors" placeholder="您的姓名">
+              </div>
+              
+              <div>
+                <label for="email" class="block text-gray-700 font-medium mb-2">邮箱</label>
+                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-klein-blue focus:border-transparent transition-colors" placeholder="您的邮箱">
+              </div>
+            </div>
+            
+            <div class="mb-6">
+              <label for="subject" class="block text-gray-700 font-medium mb-2">主题</label>
+              <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-klein-blue focus:border-transparent transition-colors" placeholder="消息主题">
+            </div>
+            
+            <div class="mb-6">
+              <label for="message" class="block text-gray-700 font-medium mb-2">消息</label>
+              <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-klein-blue focus:border-transparent transition-colors resize-none" placeholder="请输入您的消息内容..."></textarea>
+            </div>
+            
+            <button type="submit" class="w-full bg-klein-blue hover:bg-klein-light text-white font-medium py-3 px-6 rounded-lg transition-colors shadow-md hover:shadow-lg">
+              发送消息
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-klein-dark text-white pt-16 pb-8">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+              <span class="text-klein-blue font-bold text-xl">X</span>
+            </div>
+            <span class="font-bold text-xl">筱安科技</span>
+          </div>
+          <p class="text-gray-300 mb-6">
+            我们专注于新型计算机行业全能型服务。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-300 hover:text-white transition-colors">
+              <i class="fa fa-weixin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors">
+              <i class="fa fa-weibo text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors">
+              <i class="fa fa-linkedin text-xl"></i>
+            </a>
+            <a href="#" class="text-gray-300 hover:text-white transition-colors">
+              <i class="fa fa-youtube-play text-xl"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6">快速链接</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="text-gray-300 hover:text-white transition-colors">关于我们</a></li>
+            <li><a href="#services" class="text-gray-300 hover:text-white transition-colors">我们的服务</a></li>
+            <li><a href="#team" class="text-gray-300 hover:text-white transition-colors">团队介绍</a></li>
+            <li><a href="#testimonials" class="text-gray-300 hover:text-white transition-colors">客户评价</a></li>
+            <li><a href="#contact" class="text-gray-300 hover:text-white transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6">服务</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">外包型维修服务</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">软件开发与集成</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">智能AiPC实现数字化，智能化，高效化</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">云服务与基础设施</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white transition-colors">网络安全解决方案</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6">联系信息</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker mt-1 mr-3 text-gray-300"></i>
+              <span class="text-gray-300">浙江省杭州市上城区</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone mr-3 text-gray-300"></i>
+              <span class="text-gray-300">13819187940</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope mr-3 text-gray-300"></i>
+              <span class="text-gray-300">ZaiOS_Studio123@outlook.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">
+            &copy; 2025 筱安科技有限公司. 保留所有权利.
+          </p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">隐私政策</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">服务条款</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">法律声明</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 bg-klein-blue text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-klein-light">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('back-to-top');
+    
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-white', 'shadow-md');
+        navbar.classList.remove('bg-transparent');
+        
+        backToTop.classList.remove('opacity-0', 'invisible');
+        backToTop.classList.add('opacity-100', 'visible');
+      } else {
+        navbar.classList.remove('bg-white', 'shadow-md');
+        navbar.classList.add('bg-transparent');
+        
+        backToTop.classList.add('opacity-0', 'invisible');
+        backToTop.classList.remove('opacity-100', 'visible');
+      }
+      
+      // 滚动显示动画
+      revealElementsOnScroll();
+    });
+    
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuToggle.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuToggle.querySelector('i');
+      if (icon.classList.contains('fa-bars')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+      } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // 关闭移动菜单（如果打开）
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          const icon = menuToggle.querySelector('i');
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 回到顶部
+    backToTop.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 滚动显示元素动画
+    function revealElementsOnScroll() {
+      const elements = document.querySelectorAll('.reveal-element');
+      
+      elements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.classList.add('fade-in');
+        }
+      });
+    }
+    
+    // 初始加载时检查可见元素
+    window.addEventListener('load', function() {
+      revealElementsOnScroll();
+    });
+  </script>
+</body>
+</html>
